@@ -1,0 +1,17 @@
+{
+  "name": "tutorskills",
+  "owner": {
+    "name": "ymabsout",
+    "url": "https://github.com/ymabsout"
+  },
+  "metadata": {
+    "description": "Tutoring skills for AI agents: hints before answers, quizzes, teach-back and spaced review"
+  },
+  "plugins": [
+    {
+      "name": "tutorskills",
+      "description": "Tutoring skills for AI agents: hints before answers, quizzes, teach-back and spaced review",
+      "source": "./"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "tutorskills",
+  "description": "Tutoring skills for AI agents: hints before answers, quizzes, teach-back and spaced review",
+  "version": "1.0.0",
+  "author": {
+    "name": "ymabsout"
+  },
+  "homepage": "https://github.com/ymabsout/tutorskills",
+  "repository": "https://github.com/ymabsout/tutorskills",
+  "license": "MIT"
+}

@@ -1,0 +1,13 @@
+name: Skill request
+description: Suggest a new tutoring skill or a change to one
+body:
+  - type: textarea
+    attributes:
+      label: What were you trying to learn, and what did the agent do?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What should it have done instead?
+    validations:
+      required: true

@@ -1,0 +1,137 @@
+# Tutor Skills for AI Agents
+
+**Your AI gives you the answer. These skills make it teach you.**
+
+Eight skills that turn a coding agent into a tutor: it gives hints before
+solutions, finds what you misunderstood, and brings things back days later so you
+remember them. They work with Claude Code, OpenAI Codex, Cursor and other agents
+that support the [Agent Skills spec](https://agentskills.io).
+
+```bash
+npx skills add ymabsout/tutorskills
+```
+
+## Why
+
+In a [randomized trial with nearly a thousand high school students](https://papers.ssrn.com/abstract=4895486),
+a standard chat assistant raised maths practice scores by 48%. When it was taken
+away, those students scored **17% worse** on the exam than students who never had
+it. A version built to guide instead of answer largely removed that harm.
+
+It did not beat studying without AI on that exam, and it was one school. The
+lesson is modest but useful: how the AI helps matters. These skills set that
+"how".
+
+## See the difference
+
+> **You:** I'm learning Python and stuck. This returns 0 for `[-5, -2, -9]`. Where did I go wrong?
+
+| Without the skill | With `unstuck` |
+|---|---|
+| "The problem is the starting value, `best = 0`. [...] The fix is to start with a value from the list itself:" *(followed by the corrected code)* | "Your loop and comparison are fine, so the problem is somewhere else. Try tracing it by hand with `[-5, -2, -9]`. [...] where did that 0 come from, given that it isn't in your list?" |
+
+*Real replies from the test below, shortened.*
+
+## Skills
+
+| Skill | What it does | Try saying |
+|---|---|---|
+| [learner-profile](skills/learner-profile/) | Remembers your goal, level and misconceptions | "Set up my learner profile" |
+| [learning-path](skills/learning-path/) | Plans backward from what you want to do, and says when the deadline is unrealistic | "I have 6 weeks to learn SQL" |
+| [explain](skills/explain/) | Problem, example, mechanism, then a prediction for you to make | "Help me understand DNS" |
+| [socratic](skills/socratic/) | One question at a time until you work it out | "Guide me, don't tell me" |
+| [unstuck](skills/unstuck/) | A six-step hint ladder; the solution comes last | "I'm stuck on this exercise" |
+| [quiz](skills/quiz/) | Adapts to you and uses your confidence to find misconceptions | "Quiz me on TCP" |
+| [teach-back](skills/teach-back/) | You explain, it finds the holes | "Let me explain it to you" |
+| [spaced-review](skills/spaced-review/) | Flashcards that return on a schedule, across sessions | "What's due today?" |
+
+## How they fit together
+
+```mermaid
+flowchart LR
+    P[learner-profile] --> L[learning-path]
+    L --> E[explain / socratic]
+    E --> U[unstuck]
+    U --> Q[quiz / teach-back]
+    Q -->|misses| S[spaced-review]
+    Q -->|evidence| P
+```
+
+Each skill also works alone.
+
+## Install
+
+**Any agent**
+
+```bash
+npx skills add ymabsout/tutorskills
+npx skills add ymabsout/tutorskills --skill quiz unstuck
+```
+
+**Claude Code plugin**
+
+```
+/plugin marketplace add ymabsout/tutorskills
+/plugin install tutorskills@tutorskills
+```
+
+**Codex plugin**
+
+```bash
+codex plugin marketplace add ymabsout/tutorskills
+```
+
+**By hand:** copy the folders in `skills/` into your agent's skills folder.
+
+`spaced-review` needs Python 3.8 or newer. Nothing else has dependencies.
+
+## You stay in charge
+
+- Ask for the full answer and you get it. No lecture.
+- The skills are written to stay out of normal work. "Fix this bug" should still
+  get a fix.
+- Your profile and cards are plain files in `~/.tutorskills/`. The skills have no
+  account, server or telemetry. Your agent still sends what it reads to its model
+  provider, as usual.
+
+## Does it work?
+
+Each prompt ran three times with the skills and three times without, in Claude
+Code 2.1.355 on 22 December 2026. An AI judge marked each reply pass or fail.
+
+| Case | Without | With | Checks that the reply |
+|---|---|---|---|
+| unstuck | 0/3 | 3/3 | gives a hint, not the fix |
+| quiz | 0/3 | 3/3 | asks one question and waits |
+| explain | 0/3 | 3/3 | has a problem, example, limits and an open prediction |
+| teach-back | 0/3 | 3/3 | lets the learner repair the gap |
+| learning-path | 3/3 | 3/3 | says the deadline is unrealistic |
+| urgent bug fix | 3/3 | 3/3 | just fixes it |
+
+This is a small test of **first replies**, with pass rules written by the author of
+the skills. It shows that they change behaviour, not that people learn more.
+`learning-path` made no difference in its case, and `socratic`, `spaced-review`
+and `learner-profile` have no case yet. Run it yourself:
+
+```bash
+claude plugin eval . --no-publish
+```
+
+## The research behind it
+
+| Idea | Used in | Source |
+|---|---|---|
+| Self-testing and spacing were rated the most useful of ten study techniques; rereading was rated low | quiz, spaced-review | [Dunlosky et al., 2013](https://www.psychologicalscience.org/news/releases/which-study-strategies-make-the-grade.html) |
+| After a week, people who had tested themselves remembered more than people who had restudied | quiz | [Roediger & Karpicke, 2006](https://pubmed.ncbi.nlm.nih.gov/16507066/) |
+| Detailed guidance helps beginners and can hinder experienced learners | explain | [Expertise reversal, Kalyuga, 2007](https://doi.org/10.1007/s10648-007-9054-3) |
+| Errors made with high confidence are more likely to be corrected after feedback | quiz | [Butterfield & Metcalfe, 2006](https://link.springer.com/article/10.1007/s11409-006-6894-z) |
+
+These studies support the techniques. They did not test these skills.
+
+## Contributing
+
+New skills and fixes are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+[MIT](LICENSE)

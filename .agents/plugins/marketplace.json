@@ -1,0 +1,20 @@
+{
+  "name": "tutorskills",
+  "interface": {
+    "displayName": "Tutor Skills"
+  },
+  "plugins": [
+    {
+      "name": "tutorskills",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Education"
+    }
+  ]
+}
