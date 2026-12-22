@@ -12,8 +12,10 @@ Read `~/.tutorskills/profile.md` first if it exists.
 
 ## The loop
 
-1. Ask **one** question, then stop and wait. Never stack questions, and never
-   answer your own.
+1. Ask **one** question that needs **one** answer, then stop and wait. "How would
+   you find it, and how many would you open?" is two questions: ask the first,
+   keep the second for later. One question mark per reply. Never answer your own
+   question.
 2. Read the reply for what it shows about their thinking, not only whether it is
    right.
 3. Choose the next question:

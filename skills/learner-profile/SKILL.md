@@ -8,7 +8,8 @@ license: MIT
 
 Keep one short file that tells every tutoring skill who it is teaching:
 `~/.tutorskills/profile.md`. It lives in the home folder because learning
-follows the person, not the project.
+follows the person, not the project. If `TUTORSKILLS_HOME` is set, use that
+folder instead.
 
 ## Create it
 

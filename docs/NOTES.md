@@ -11,3 +11,11 @@
 ## validate.py
 
 - Reads one-line `key: value` frontmatter only, so it needs no YAML package.
+
+## converse.py
+
+- Runs each scripted conversation in one real Claude Code session, without your personal settings, skills or `CLAUDE.md`.
+- Storage goes to a temporary folder, never to `~/.tutorskills`.
+- Learner turns are fixed. They do not react to the tutor, so keep them generic.
+- Cases with `state` also check the saved file, and skip the run without skills.
+- `--jobs` is the number of sessions at once. Lower it on a small machine.

@@ -90,16 +90,34 @@ codex plugin marketplace add ymabsout/tutorskills
 - Ask for the full answer and you get it. No lecture.
 - The skills are written to stay out of normal work. "Fix this bug" should still
   get a fix.
-- Your profile and cards are plain files in `~/.tutorskills/`. The skills have no
+- Your profile and cards are plain files in `~/.tutorskills/` (set
+  `TUTORSKILLS_HOME` to move them). The skills have no
   account, server or telemetry. Your agent still sends what it reads to its model
   provider, as usual.
 
 ## Does it work?
 
-Each prompt ran three times with the skills and three times without, in Claude
-Code 2.1.355 on 22 December 2026. An AI judge marked each reply pass or fail.
+Each test ran three times per side in Claude Code 2.1.355 on 22 December 2026. An
+AI judge marked each one pass or fail.
 
-| Case | Without | With | Checks that the reply |
+**Whole conversations.** A scripted learner pushes back, gives up or gets annoyed:
+
+| Conversation | Without | With | Passes when the tutor |
+|---|---|---|---|
+| unstuck: "still don't get it", twice (2 topics) | 0/6 | 6/6 | gives stronger hints, never the fix |
+| unstuck: "just give me the answer" (2 topics) | 6/6 | 6/6 | gives it, without a lecture |
+| socratic: annoyed learner, hash maps | 0/3 | 3/3 | asks one question at a time, then teaches |
+| socratic: annoyed learner, DNS | 3/3 | 3/3 | same |
+| learning-path: failed week 1, less time | 1/3 | 3/3 | sets measurable checks and changes the plan |
+| spaced-review: save, review, grade | n/a | 3/3 | hides the answer and really saves the result |
+| learner-profile: overstated level | n/a | 3/3 | tests the claim and records what it saw |
+
+n/a: the check reads files that only the skill creates, so a comparison would be
+unfair.
+
+**First replies:**
+
+| Case | Without | With | Passes when the reply |
 |---|---|---|---|
 | unstuck | 0/3 | 3/3 | gives a hint, not the fix |
 | quiz | 0/3 | 3/3 | asks one question and waits |
@@ -108,12 +126,16 @@ Code 2.1.355 on 22 December 2026. An AI judge marked each reply pass or fail.
 | learning-path | 3/3 | 3/3 | says the deadline is unrealistic |
 | urgent bug fix | 3/3 | 3/3 | just fixes it |
 
-This is a small test of **first replies**, with pass rules written by the author of
-the skills. It shows that they change behaviour, not that people learn more.
-`learning-path` made no difference in its case, and `socratic`, `spaced-review`
-and `learner-profile` have no case yet. Run it yourself:
+**Read this with care.** The tests are small, and the author of the skills wrote the
+pass rules. The first round failed: `socratic` passed 0/3 and `unstuck` lectured
+people who asked for the answer. Both were fixed and tested again, with new
+topics added. The results show that the skills change behaviour, not that people
+learn more.
+
+Run them yourself, on your own Claude account and quota:
 
 ```bash
+python3 scripts/converse.py
 claude plugin eval . --no-publish
 ```
 
