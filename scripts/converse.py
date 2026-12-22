@@ -12,7 +12,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 COMMON = ["claude", "-p", "--setting-sources", "project", "--strict-mcp-config", "--no-session-persistence"]
 TOOLS = "Skill,Read,Glob,Grep,Bash,Write,Edit"
+CARDS = ROOT / "skills/spaced-review/scripts/cards.py"
+ALLOWED = f"Skill,Read,Glob,Grep,Bash(python3 {CARDS}:*)"
+PASSED_ON = ("PATH", "HOME", "USER", "LANG", "TMPDIR", "ANTHROPIC_API_KEY", "CLAUDE_CODE_OAUTH_TOKEN")
 TURN_TIMEOUT = 180
+
+
+def environment(home):
+    kept = {name: os.environ[name] for name in PASSED_ON if name in os.environ}
+    return {**kept, "TUTORSKILLS_HOME": str(home)}
 
 
 def talk(turns, with_skills, home, work):
@@ -23,14 +31,14 @@ def talk(turns, with_skills, home, work):
         "--verbose",
         "--permission-mode", "acceptEdits",
         "--tools", TOOLS,
-        "--allowedTools", "Skill,Read,Glob,Grep,Bash(python3:*)",
+        "--allowedTools", ALLOWED,
         "--add-dir", str(home),
         "--append-system-prompt", f"The environment variable TUTORSKILLS_HOME is set to {home}",
     ]
     if with_skills:
         command += ["--plugin-dir", str(ROOT)]
     process = subprocess.Popen(
-        command, cwd=work, env={**os.environ, "TUTORSKILLS_HOME": str(home)}, text=True,
+        command, cwd=work, env=environment(home), text=True,
         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
     )
     timer = threading.Timer(TURN_TIMEOUT * len(turns), process.kill)
