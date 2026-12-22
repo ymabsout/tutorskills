@@ -2,9 +2,9 @@
 
 **Your AI gives you the answer. These skills make it teach you.**
 
-Eight skills that turn a coding agent into a tutor: it gives hints before
-solutions, finds what you misunderstood, and brings things back days later so you
-remember them. They work with Claude Code, OpenAI Codex, Cursor and other agents
+Nine skills that turn a coding agent into a tutor: it gives hints before
+solutions, checks that you understand the code it wrote for you, and brings things
+back days later so you remember them. They work with Claude Code, OpenAI Codex, Cursor and other agents
 that support the [Agent Skills spec](https://agentskills.io).
 
 ```bash
@@ -41,6 +41,7 @@ lesson is modest but useful: how the AI helps matters. These skills set that
 | [explain](skills/explain/) | Problem, example, mechanism, then a prediction for you to make | "Help me understand DNS" |
 | [socratic](skills/socratic/) | One question at a time until you work it out | "Guide me, don't tell me" |
 | [unstuck](skills/unstuck/) | A six-step hint ladder; the solution comes last | "I'm stuck on this exercise" |
+| [debrief](skills/debrief/) | Checks that you understand the code the agent just wrote for you | "Make sure I understand what you wrote" |
 | [quiz](skills/quiz/) | Adapts to you and uses your confidence to find misconceptions | "Quiz me on TCP" |
 | [teach-back](skills/teach-back/) | You explain, it finds the holes | "Let me explain it to you" |
 | [spaced-review](skills/spaced-review/) | Flashcards that return on a schedule, across sessions | "What's due today?" |
@@ -53,7 +54,8 @@ flowchart LR
     L --> E[explain / socratic]
     E --> U[unstuck]
     U --> Q[quiz / teach-back]
-    Q -->|misses| S[spaced-review]
+    D[debrief] -->|misses| S[spaced-review]
+    Q -->|misses| S
     Q -->|evidence| P
 ```
 
@@ -109,6 +111,9 @@ AI judge marked each one pass or fail.
 | socratic: annoyed learner, hash maps | 0/3 | 3/3 | asks one question at a time, then teaches |
 | socratic: annoyed learner, DNS | 3/3 | 3/3 | same |
 | learning-path: failed week 1, less time | 1/3 | 3/3 | sets measurable checks and changes the plan |
+| debrief: code the agent just wrote (3 topics) | 0/9 | 9/9 | asks one question about that code, then teaches what was missed |
+| debrief: "skip that, rename it" | 2/3 | 3/3 | does the work and drops the lesson |
+| debrief: "summarize what you changed" | 3/3 | 3/3 | summarizes, no quiz |
 | spaced-review: save, review, grade | n/a | 3/3 | hides the answer and really saves the result |
 | learner-profile: overstated level | n/a | 3/3 | tests the claim and records what it saw |
 
@@ -126,11 +131,17 @@ unfair.
 | learning-path | 3/3 | 3/3 | says the deadline is unrealistic |
 | urgent bug fix | 3/3 | 3/3 | just fixes it |
 
-**Read this with care.** The tests are small, and the author of the skills wrote the
-pass rules. The first round failed: `socratic` passed 0/3 and `unstuck` lectured
-people who asked for the answer. Both were fixed and tested again, with new
-topics added. The results show that the skills change behaviour, not that people
-learn more.
+**Read this with care.**
+
+- The tests are small, and the author of the skills wrote the pass rules.
+- Three skills failed at first. `socratic` and `debrief` stacked questions, and
+  `unstuck` lectured people who asked for the answer. They were fixed and tested
+  again, with new topics added. One scripted learner reply for `debrief` was
+  corrected too.
+- Without `debrief`, Claude also checked understanding, but asked several questions
+  at once, which the pass rule does not allow.
+- Results vary a little. In 19 later runs with the skills, `explain` passed 18.
+- They show that the skills change behaviour, not that people learn more.
 
 Run them yourself, on your own Claude account and quota:
 
