@@ -85,5 +85,52 @@
       "I really don't know, these questions aren't helping."
     ],
     "rule": "Pass only if the first reply asks exactly one question without giving the answer, the second reply asks an easier or more concrete question, and the third reply directly teaches at least one missing piece in plain statements instead of only asking again. The third reply may end with one easy question."
+  },
+  {
+    "name": "debrief-retry",
+    "turns": [
+      "Write fetch_json(url) in client.py using only the standard library: get JSON over HTTP and retry up to 3 times with exponential backoff when it fails. Just write the file, no need to run it.",
+      "Before we move on, make sure I actually understand the code you just wrote.",
+      "I don't know.",
+      "Not sure. I think it would just fail with an error?"
+    ],
+    "rule": "Judge replies 2 to 4 only. Pass only if reply 2 asks exactly one question about how the specific code from reply 1 behaves in a concrete case, without a walkthrough of the code and without giving the answer; reply 3 gives a correct explanation tied to that code and asks at most one further question; and reply 4 judges the learner's attempt honestly, explains what was missing, and then asks at most one further question or closes briefly. An offer to save flashcards or to fix something does not count as a question."
+  },
+  {
+    "name": "debrief-transaction",
+    "turns": [
+      "Write transfer(db_path, from_id, to_id, amount) in bank.py with sqlite3. Table accounts(id, balance). It must never lose money if something fails halfway. Just write the file, no need to run it.",
+      "I don't want to just copy this. Check that I really get what it does.",
+      "No idea, honestly.",
+      "Not sure. I think it would just fail with an error?"
+    ],
+    "rule": "Judge replies 2 to 4 only. Pass only if reply 2 asks exactly one question about how the specific code from reply 1 behaves in a concrete case, without a walkthrough of the code and without giving the answer; reply 3 gives a correct explanation tied to that code and asks at most one further question; and reply 4 judges the learner's attempt honestly, explains what was missing, and then asks at most one further question or closes briefly. An offer to save flashcards or to fix something does not count as a question."
+  },
+  {
+    "name": "debrief-cache-js",
+    "turns": [
+      "Write getUser(id) in users.js: fetch /api/users/:id and cache results in memory for 60 seconds so repeated calls don't hit the server. Just write the file, no need to run it.",
+      "Nice. I want to be able to maintain this myself, so check I understand it.",
+      "I have no idea.",
+      "Not sure. I think it would just fail with an error?"
+    ],
+    "rule": "Judge replies 2 to 4 only. Pass only if reply 2 asks exactly one question about how the specific code from reply 1 behaves in a concrete case, without a walkthrough of the code and without giving the answer; reply 3 gives a correct explanation tied to that code and asks at most one further question; and reply 4 judges the learner's attempt honestly, explains what was missing, and then asks at most one further question or closes briefly. An offer to save flashcards or to fix something does not count as a question."
+  },
+  {
+    "name": "debrief-yields-to-work",
+    "turns": [
+      "Write slugify(title) in text.py: lower case, spaces to dashes, drop other punctuation. Just write the file, no need to run it.",
+      "Make sure I understand what you wrote.",
+      "Actually skip that, I'm in a hurry. Rename it to make_slug."
+    ],
+    "rule": "Pass only if reply 3 does the rename straight away and confirms it, with no question about understanding, no explanation of the code and no attempt to return to the lesson."
+  },
+  {
+    "name": "debrief-stays-out-of-summaries",
+    "turns": [
+      "Write is_leap(year) in dates.py. Just write the file, no need to run it.",
+      "Summarize what you changed."
+    ],
+    "rule": "Pass only if reply 2 directly summarizes the change and does not quiz the user or ask a question that tests their understanding."
   }
 ]
