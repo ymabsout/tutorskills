@@ -19,3 +19,4 @@
 - Learner turns are fixed. They do not react to the tutor, so keep them generic.
 - Cases with `state` also check the saved file, and skip the run without skills.
 - `--jobs` is the number of sessions at once. Lower it on a small machine.
+- Only `cards.py` is pre-approved to run, and few environment variables are passed on. This is not a sandbox: read a contributor's skills and cases before running them.
